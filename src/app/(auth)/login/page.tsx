@@ -1,0 +1,9 @@
+import { LoginForm } from '@/features/auth/components/login-form'
+
+export default function LoginPage() {
+  return (
+    <div className="flex min-h-screen w-full items-center justify-center p-4 bg-gradient-to-br from-background via-primary/5 to-background">
+      <LoginForm />
+    </div>
+  )
+}
