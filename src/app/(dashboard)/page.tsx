@@ -2,6 +2,7 @@ import { createServerClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import { signOut } from '@/features/auth/actions/auth-actions'
 import { CreateNoteForm } from '@/features/notes/components/CreateNoteForm'
+import { PDFUploadForm } from '@/features/notes/components/PDFUploadForm'
 import { NotesList } from '@/features/notes/components/NotesList'
 import { getNotes } from '@/features/notes/server/queries'
 import { dehydrate, HydrationBoundary, QueryClient } from '@tanstack/react-query'
@@ -66,9 +67,15 @@ export default async function DashboardPage() {
         </header>
       
         <main className="space-y-8">
-          <section className="bg-card/50 backdrop-blur-sm rounded-2xl border border-primary/10 p-6 shadow-lg shadow-primary/5">
-            <CreateNoteForm />
-          </section>
+          <div className="grid gap-6 lg:grid-cols-2">
+            <section className="bg-card/50 backdrop-blur-sm rounded-2xl border border-primary/10 p-6 shadow-lg shadow-primary/5">
+              <CreateNoteForm />
+            </section>
+
+            <section className="bg-card/50 backdrop-blur-sm rounded-2xl border border-primary/10 p-6 shadow-lg shadow-primary/5">
+              <PDFUploadForm />
+            </section>
+          </div>
 
           <section className="space-y-4">
             <div className="flex items-center gap-3">

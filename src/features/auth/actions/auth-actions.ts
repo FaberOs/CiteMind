@@ -16,7 +16,7 @@ export async function login(data: LoginFormData) {
     return { error: error.message }
   }
 
-  redirect('/')
+  return { success: true }
 }
 
 import { headers } from 'next/headers'

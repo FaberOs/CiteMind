@@ -26,3 +26,24 @@ export async function getNotes(): Promise<Note[]> {
 
   return (data ?? []) as Note[]
 }
+
+export async function getNoteById(noteId: number): Promise<Note> {
+  const supabase = await createServerClient()
+
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) throw new Error('Unauthorized')
+
+  const { data, error } = await supabase
+    .from('documents')
+    .select('*')
+    .eq('id', noteId)
+    .eq('user_id', user.id)
+    .is('deleted_at', null)
+    .single()
+
+  if (error) {
+    throw new Error(error.message)
+  }
+
+  return data as Note
+}

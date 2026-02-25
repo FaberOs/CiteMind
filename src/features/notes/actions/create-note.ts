@@ -2,7 +2,6 @@
 
 import { createServerClient } from '@/lib/supabase/server'
 import { noteSchema, type NoteInput } from '../schemas'
-import { revalidatePath } from 'next/cache'
 import type { Note } from '../types'
 
 import { processNoteEmbeddings } from '../server/embeddings'
@@ -35,18 +34,14 @@ export async function createNote(input: NoteInput): Promise<{ data?: Note; error
     return { error: error.message }
   }
 
-  // 🚀 Proceso de Embeddings (Fire and forget, o await seguro)
-  // En Vercel Serverless es mejor hacer await para asegurar que termine,
-  // pero capturando errores para no fallar la UI.
-  try {
-    if (data.content) {
-      await processNoteEmbeddings(data.id, data.content)
-    }
-  } catch (embeddingError) {
-    // Log silencioso, no queremos romper el flujo del usuario
-    console.error('Error background processing embeddings:', embeddingError)
+  // Proceso de Embeddings en background (fire-and-forget)
+  // No bloqueamos la respuesta al usuario
+  // Proceso de Embeddings en background (fire-and-forget)
+  if (data.content) {
+    processNoteEmbeddings(data.id, data.content).catch((embeddingError) => {
+      console.error('Error background processing embeddings:', embeddingError)
+    })
   }
 
-  revalidatePath('/')
   return { data }
 }

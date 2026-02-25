@@ -65,7 +65,14 @@ export function RegisterForm() {
   }
 
   return (
-    <div className="w-full max-w-md mx-auto space-y-8 p-8 bg-gradient-to-br from-card via-card to-primary/5 rounded-2xl border border-primary/10 shadow-2xl shadow-primary/5">
+    <div className="w-full max-w-md mx-auto space-y-4">
+      <div className="text-center space-y-1">
+        <h1 className="text-4xl font-extrabold tracking-tight bg-gradient-to-r from-purple-500 via-blue-500 to-cyan-500 bg-clip-text text-transparent">
+          CiteMind
+        </h1>
+        <p className="text-xs text-muted-foreground/70 tracking-widest uppercase font-medium">Tu segundo cerebro con IA</p>
+      </div>
+    <div className="w-full space-y-8 p-8 bg-gradient-to-br from-card via-card to-primary/5 rounded-2xl border border-primary/10 shadow-2xl shadow-primary/5">
       <div className="space-y-3 text-center">
         <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-500 via-blue-500 to-cyan-500 shadow-lg shadow-blue-500/20 mb-2">
           <svg className="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -194,6 +201,7 @@ export function RegisterForm() {
           Inicia Sesión
         </Link>
       </div>
+    </div>
     </div>
   )
 }

@@ -61,7 +61,7 @@ export function NotesList() {
       {notes.map((note, index) => (
         <div 
           key={note.id}
-          className="animate-in slide-in-from-bottom-4 duration-500"
+          className="h-full animate-in slide-in-from-bottom-4 duration-500"
           style={{ animationDelay: `${index * 50}ms` }}
         >
           <NoteCard note={note} />

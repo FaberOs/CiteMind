@@ -14,7 +14,7 @@ export default async function ChatPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/5">
+    <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/5 pb-10">
       <div className="container mx-auto p-4 md:p-6 max-w-5xl h-screen flex flex-col">
         <header className="flex justify-between items-center mb-6 pb-4 border-b border-primary/10 flex-shrink-0">
           <div className="flex items-center gap-4">

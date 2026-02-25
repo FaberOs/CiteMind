@@ -7,7 +7,13 @@ export function useDeleteNote() {
   const queryClient = useQueryClient()
 
   return useMutation({
-    mutationFn: (noteId: number) => deleteNote(noteId),
+    mutationFn: async (noteId: number) => {
+      const result = await deleteNote(noteId)
+      if (result.error) {
+        throw new Error(result.error)
+      }
+      return result
+    },
     onMutate: async (noteId) => {
       await queryClient.cancelQueries({ queryKey: ['notes'] })
 

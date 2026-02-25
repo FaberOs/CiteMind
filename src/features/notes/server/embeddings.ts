@@ -92,12 +92,6 @@ export async function processNoteEmbeddings(noteId: number, content: string | nu
       throw new Error(`Failed to store embeddings: ${error.message}`)
     }
     
-    // Marcar documento como procesado
-    await supabase
-        .from('documents')
-        .update({ is_processed: true })
-        .eq('id', noteId)
-        
     console.log(`[Embeddings] Successfully stored ${embeddingsToInsert.length} vectors for Note ${noteId}`)
   }
 }

@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="public/HeroImage-CiteMind.png" alt="Imagen de portada de CiteMind" width="100%"/>
+</p>
+
 # 🧠 CiteMind
 
 **Tu segundo cerebro, potenciado con Inteligencia Artificial.**

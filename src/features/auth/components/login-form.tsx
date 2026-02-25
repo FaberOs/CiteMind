@@ -26,6 +26,8 @@ export function LoginForm() {
         const result = await login(value)
         if (result?.error) {
           toast.error(result.error)
+        } else if (result?.success) {
+          window.location.href = '/'
         }
       } catch {
         toast.error('Ocurrió un error inesperado')
@@ -36,7 +38,14 @@ export function LoginForm() {
   })
 
   return (
-    <div className="w-full max-w-md mx-auto space-y-8 p-8 bg-gradient-to-br from-card via-card to-primary/5 rounded-2xl border border-primary/10 shadow-2xl shadow-primary/5">
+    <div className="w-full max-w-md mx-auto space-y-4">
+      <div className="text-center space-y-1">
+        <h1 className="text-4xl font-extrabold tracking-tight bg-gradient-to-r from-purple-500 via-blue-500 to-cyan-500 bg-clip-text text-transparent">
+          CiteMind
+        </h1>
+        <p className="text-xs text-muted-foreground/70 tracking-widest uppercase font-medium">Tu segundo cerebro con IA</p>
+      </div>
+    <div className="w-full space-y-8 p-8 bg-gradient-to-br from-card via-card to-primary/5 rounded-2xl border border-primary/10 shadow-2xl shadow-primary/5">
       <div className="space-y-3 text-center">
         <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-500 via-blue-500 to-cyan-500 shadow-lg shadow-blue-500/20 mb-2">
           <svg className="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -77,7 +86,9 @@ export function LoginForm() {
                   <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
                     <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
                   </svg>
-                  {String(field.state.meta.errors[0])}
+                  {typeof field.state.meta.errors[0] === 'string'
+                    ? field.state.meta.errors[0]
+                    : (field.state.meta.errors[0] as any)?.message || 'Email inválido'}
                 </p>
               ) : null}
             </div>
@@ -132,6 +143,7 @@ export function LoginForm() {
           Regístrate
         </Link>
       </div>
+    </div>
     </div>
   )
 }
